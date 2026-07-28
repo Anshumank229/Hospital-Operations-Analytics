@@ -1,64 +1,139 @@
+Total Patients
+
 SELECT COUNT(*) AS TotalPatients
-FROM hospital_cleaned;
+FROM HospitalData;
 
 
+
+Average Age
 SELECT AVG(Age) AS AverageAge
-FROM hospital_cleaned;
+FROM HospitalData;
 
+
+Youngest & Oldest Patient
 SELECT SUM(Billing_Amount) AS TotalRevenue
-FROM hospital_cleaned;
+FROM HospitalData;
 
+
+Total Revenue
 SELECT AVG(Billing_Amount) AS AverageBilling
-FROM hospital_cleaned;
+FROM HospitalData;
 
+
+
+Average Bill
+SELECT
+    AVG(Billing_Amount) AS AverageBill
+FROM HospitalData;
+
+
+Patient Demographics
+Gender Distribution
 
 SELECT
     Gender,
     COUNT(*) AS TotalPatients
-FROM hospital_cleaned
-GROUP BY Gender;
+FROM HospitalData
+GROUP BY Gender
+ORDER BY TotalPatients DESC;
 
-
+Blood Group Distribution
 
 SELECT
     Blood_Type,
-    COUNT(*) AS Patients
-FROM hospital_cleaned
+    COUNT(*) AS TotalPatients
+FROM HospitalData
 GROUP BY Blood_Type
-ORDER BY Patients DESC;
+ORDER BY TotalPatients DESC;
 
 
+Age Group Distribution
+SELECT
+    Age_Group,
+    COUNT(*) AS TotalPatients
+FROM HospitalData
+GROUP BY Age_Group
+ORDER BY TotalPatients DESC;
+
+
+Medical Analysis
 
 SELECT
     Medical_Condition,
     COUNT(*) AS Patients
-FROM hospital_cleaned
+FROM HospitalData
 GROUP BY Medical_Condition
 ORDER BY Patients DESC;
 
 
-
+Top 10 Doctors
 SELECT TOP 10
     Doctor,
     COUNT(*) AS Patients
-FROM hospital_cleaned
+FROM HospitalData
 GROUP BY Doctor
 ORDER BY Patients DESC;
 
 
-
-SELECT
-    Insurance_Provider,
+Top Hospitals
+SELECT TOP 10
+    Hospital,
     COUNT(*) AS Patients
-FROM hospital_cleaned
-GROUP BY Insurance_Provider
+FROM HospitalData
+GROUP BY Hospital
 ORDER BY Patients DESC;
 
 
 
+Financial Analysis
+SELECT
+    Insurance_Provider,
+    SUM(Billing_Amount) AS Revenue
+FROM HospitalData
+GROUP BY Insurance_Provider
+ORDER BY Revenue DESC;
+
+
+Revenue by Admission Type
+SELECT
+    Admission_Type,
+    SUM(Billing_Amount) AS Revenue
+FROM HospitalData
+GROUP BY Admission_Type
+ORDER BY Revenue DESC;
+
+Average Bill by Medical Condition
+SELECT
+    Medical_Condition,
+    AVG(Billing_Amount) AS AverageBill
+FROM HospitalData
+GROUP BY Medical_Condition
+ORDER BY AverageBill DESC;
+
+
+
+Monthly Admissions
 SELECT
     Month,
     COUNT(*) AS Admissions
-FROM hospital_cleaned
+FROM HospitalData
 GROUP BY Month
 ORDER BY Admissions DESC;
+
+Year-wise Admissions
+
+SELECT
+    Year,
+    COUNT(*) AS Admissions
+FROM HospitalData
+GROUP BY Year
+ORDER BY Year;
+
+
+Quarterly Admissions
+SELECT
+    Quarter,
+    COUNT(*) AS Admissions
+FROM HospitalData
+GROUP BY Quarter
+ORDER BY Quarter;
