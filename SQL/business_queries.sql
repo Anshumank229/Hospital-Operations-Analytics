@@ -137,3 +137,121 @@ SELECT
 FROM HospitalData
 GROUP BY Quarter
 ORDER BY Quarter;
+
+
+Average Billing by Doctor
+
+SELECT
+    Doctor,
+    AVG(Billing_Amount) AS AverageBilling
+FROM HospitalData
+GROUP BY Doctor
+ORDER BY AverageBilling DESC;
+
+Top 10 Highest Revenue Doctors
+
+SELECT TOP 10
+    Doctor,
+    SUM(Billing_Amount) AS TotalRevenue
+FROM HospitalData
+GROUP BY Doctor
+ORDER BY TotalRevenue DESC;
+
+
+Doctors Treating More Than 100 Patients
+SELECT
+    Doctor,
+    COUNT(*) AS TotalPatients
+FROM HospitalData
+GROUP BY Doctor
+HAVING COUNT(*) > 100
+ORDER BY TotalPatients DESC;
+
+Revenue by Hospital
+SELECT
+    Hospital,
+    SUM(Billing_Amount) AS Revenue
+FROM HospitalData
+GROUP BY Hospital
+ORDER BY Revenue DESC;
+
+Top 10 Hospitals by Patient Count
+SELECT TOP 10
+    Hospital,
+    COUNT(*) AS Patients
+FROM HospitalData
+GROUP BY Hospital
+ORDER BY Patients DESC;
+
+
+Average Length of Stay by Disease
+
+SELECT
+    Medical_Condition,
+    AVG(Length_of_Stay) AS AvgStay
+FROM HospitalData
+GROUP BY Medical_Condition
+ORDER BY AvgStay DESC;
+
+
+Revenue by Medical Condition
+
+SELECT
+    Medical_Condition,
+    SUM(Billing_Amount) AS Revenue
+FROM HospitalData
+GROUP BY Medical_Condition
+ORDER BY Revenue DESC;
+
+
+Admission Type Distribution
+
+SELECT
+    Admission_Type,
+    COUNT(*) AS TotalPatients
+FROM HospitalData
+GROUP BY Admission_Type
+ORDER BY TotalPatients DESC;
+
+
+Average Stay by Admission Type
+SELECT
+    Admission_Type,
+    AVG(Length_of_Stay) AS AvgStay
+FROM HospitalData
+GROUP BY Admission_Type
+ORDER BY AvgStay DESC;
+
+Most Prescribed Medicines
+SELECT
+    Medication,
+    COUNT(*) AS Prescriptions
+FROM HospitalData
+GROUP BY Medication
+ORDER BY Prescriptions DESC;
+
+Revenue by Medication
+SELECT
+    Medication,
+    SUM(Billing_Amount) AS Revenue
+FROM HospitalData
+GROUP BY Medication
+ORDER BY Revenue DESC;
+
+
+Test Result Distribution
+SELECT
+    Test_Results,
+    COUNT(*) AS Patients
+FROM HospitalData
+GROUP BY Test_Results
+ORDER BY Patients DESC;
+
+
+Average Billing by Test Result
+SELECT
+    Test_Results,
+    AVG(Billing_Amount) AS AvgBill
+FROM HospitalData
+GROUP BY Test_Results
+ORDER BY AvgBill DESC;
